@@ -3,6 +3,7 @@
 #   tools/extract-ntdll.sh Win11_ARM64.iso [index]
 # Needs: p7zip-full, wimtools (both in the devcontainer).
 set -euo pipefail
+export WIMLIB_IMAGEX_IGNORE_CASE=1
 iso="${1:?usage: $0 <Win11 ARM64 .iso> [wim index]}"
 index="${2:-1}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
