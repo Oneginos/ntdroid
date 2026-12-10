@@ -1,0 +1,15 @@
+build/
+build-*/
+
+# Never commit Microsoft files. Bring your own Windows 11 ARM64 image.
+winimg/
+*.iso
+*.wim
+*.esd
+*.vhdx
+*.dll
+*.exe
+*.sys
+
+census*.csv
+syscalls*.csv

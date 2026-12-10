@@ -1,0 +1,10 @@
+{
+  "name": "ntdroid",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu qemu-user clang lld cmake make p7zip-full wimtools",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cmake-tools", "ms-vscode.cpptools"]
+    }
+  }
+}

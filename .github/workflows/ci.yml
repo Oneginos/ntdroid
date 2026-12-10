@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  selftest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu qemu-user clang lld cmake
+      - name: Build ntdroid (ARM64)
+        run: |
+          cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/aarch64-linux-gnu.cmake
+          cmake --build build
+      - name: Build fake ntdll (ARM64 PE)
+        run: tests/fake_ntdll/build.sh build/fake_ntdll.dll
+      - name: Selftest under qemu
+        run: qemu-aarch64 build/ntdroid selftest build/fake_ntdll.dll
